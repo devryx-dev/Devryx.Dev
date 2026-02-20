@@ -99,12 +99,7 @@ const ScrambledTitle: React.FC = () => {
   useEffect(() => {
     if (mounted && scramblerRef.current) {
       const phrases = [
-        'Hello, 21st.dev,',
-        'It\'s RAINING',
-        'with\' letters',
-        'and alphabets',
-        'dont FORGET to bring',
-        'your umbrella today'
+        'Devryx.dev'
       ]
       
       let counter = 0
@@ -126,7 +121,7 @@ const ScrambledTitle: React.FC = () => {
       ref={elementRef}
       className="text-foreground text-6xl font-bold tracking-wider justify-center font-code"
     >
-      RAINING LETTERS
+      Devryx.dev
     </h1>
   )
 }
