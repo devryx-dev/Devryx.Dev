@@ -119,7 +119,7 @@ const ScrambledTitle: React.FC = () => {
   return (
     <h1 
       ref={elementRef}
-      className="text-foreground text-6xl font-bold tracking-wider justify-center font-code"
+      className="text-foreground text-8xl font-bold tracking-wider justify-center font-code"
     >
       Devryx.dev
     </h1>
