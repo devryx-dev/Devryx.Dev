@@ -156,13 +156,18 @@ const RainingLetters: React.FC = () => {
     setCharacters(createCharacters())
   }, [createCharacters])
 
+  const animationFrameIdRef = useRef<number>();
   const lastFlickerTimeRef = useRef(0);
-  const flickerInterval = 50; // 50ms
+  const flickerInterval = 50; // ms
 
   useEffect(() => {
-    let animationFrameId: number;
+    const allChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?";
 
     const updateAnimations = (timestamp: number) => {
+      if (lastFlickerTimeRef.current === 0) {
+        lastFlickerTimeRef.current = timestamp;
+      }
+      
       const shouldFlicker = timestamp - lastFlickerTimeRef.current > flickerInterval;
       if (shouldFlicker) {
         lastFlickerTimeRef.current = timestamp;
@@ -177,8 +182,6 @@ const RainingLetters: React.FC = () => {
           }
         }
 
-        const allChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?";
-
         return prevChars.map((char, index) => {
           const newY = char.y + char.speed;
           const isOffscreen = newY >= 100;
@@ -188,18 +191,20 @@ const RainingLetters: React.FC = () => {
             y: isOffscreen ? -5 : newY,
             x: isOffscreen ? Math.random() * 100 : char.x,
             char: isOffscreen ? allChars[Math.floor(Math.random() * allChars.length)] : char.char,
-            isActive: shouldFlicker ? activeIndices.has(index) : char.isActive,
+            isActive: shouldFlicker ? activeIndices.has(index) : false,
           };
         });
       });
 
-      animationFrameId = requestAnimationFrame(updateAnimations);
+      animationFrameIdRef.current = requestAnimationFrame(updateAnimations);
     };
 
-    animationFrameId = requestAnimationFrame(updateAnimations);
+    animationFrameIdRef.current = requestAnimationFrame(updateAnimations);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameIdRef.current) {
+        cancelAnimationFrame(animationFrameIdRef.current);
+      }
     };
   }, []);
 
@@ -297,4 +302,3 @@ const RainingLetters: React.FC = () => {
 }
 
 export default RainingLetters
-
