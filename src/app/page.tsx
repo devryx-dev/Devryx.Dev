@@ -3,6 +3,7 @@ import SelectedWork from "@/components/selected-work";
 import WhatWeBuild from "@/components/what-we-build";
 import OurProcess from "@/components/our-process";
 import Testimonials from "@/components/testimonials";
+import FinalCTA from "@/components/final-cta";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <SelectedWork />
       <OurProcess />
       <Testimonials />
+      <FinalCTA />
     </>
   );
 }
