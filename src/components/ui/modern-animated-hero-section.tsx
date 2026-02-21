@@ -227,7 +227,7 @@ const ScrambledTitle = () => {
 };
 
 
-const RainingLetters: React.FC = () => {
+const RainingLetters: React.FC<{ onScrollDown?: () => void }> = ({ onScrollDown }) => {
   const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
   const rainingLettersContainerRef = useRef<HTMLDivElement>(null);
@@ -316,9 +316,9 @@ const RainingLetters: React.FC = () => {
 
       {/* Scroll Down Button */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20">
-        <a href="#what-we-build" aria-label="Scroll to next section">
+        <button onClick={onScrollDown} aria-label="Scroll to next section" className="focus:outline-none">
           <ChevronDown className="w-10 h-10 text-foreground/50 animate-bounce transition-colors hover:text-primary" />
-        </a>
+        </button>
       </div>
 
 
