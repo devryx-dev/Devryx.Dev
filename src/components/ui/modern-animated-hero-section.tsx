@@ -2,12 +2,8 @@
 
 import type React from "react"
 import { useState, useEffect, useCallback, useRef } from "react"
-import { Navbar } from "@/components/ui/mini-navbar";
-import { GlassButton } from "./glass-button";
+import { ChevronDown } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Menu, X, ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useActiveSection } from "@/hooks/use-active-section";
 
 interface Character {
   char: string
@@ -229,18 +225,7 @@ const ScrambledTitle = () => {
 
 const RainingLetters: React.FC<{ onScrollDown?: () => void }> = ({ onScrollDown }) => {
   const isMobile = useIsMobile();
-  const [isOpen, setIsOpen] = useState(false);
   const rainingLettersContainerRef = useRef<HTMLDivElement>(null);
-
-  const navLinks = [
-    { href: '#what-we-build', text: 'Services' },
-    { href: '#selected-work', text: 'Work' },
-    { href: '#our-process', text: 'Process' },
-    { href: '#testimonials', text: 'Testimonials' },
-    { href: '#contact', text: 'Contact' },
-  ];
-
-  const activeSection = useActiveSection(navLinks);
   
   useEffect(() => {
     if (rainingLettersContainerRef.current && isMobile !== undefined) {
@@ -256,53 +241,6 @@ const RainingLetters: React.FC<{ onScrollDown?: () => void }> = ({ onScrollDown 
 
   return (
     <div className="relative w-full min-h-screen bg-background overflow-hidden">
-      <header className="fixed top-0 left-0 right-0 z-30 p-4 md:p-6 flex items-center justify-between">
-        <a href="#" className="text-xl font-bold text-foreground">
-          Devryx<span className="text-primary">.dev</span>
-        </a>
-        
-        <Navbar />
-        
-        <div className="hidden md:block">
-          <GlassButton>Start a Project</GlassButton>
-        </div>
-
-        {/* Mobile Hamburger Button */}
-        <div className="md:hidden">
-          <button onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu" className="p-2 -mr-2">
-            {isOpen ? <X className="h-6 w-6 text-foreground" /> : <Menu className="h-6 w-6 text-foreground" />}
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Menu Overlay */}
-      <div
-        className={cn(
-          'fixed inset-0 z-20 h-screen w-full transform bg-background/90 backdrop-blur-lg transition-transform duration-300 ease-in-out md:hidden',
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        )}
-        onClick={() => setIsOpen(false)}
-      >
-        <div className="flex h-full flex-col items-center justify-center space-y-10">
-          <nav className="flex flex-col items-center space-y-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "text-3xl font-medium text-foreground hover:text-primary transition-colors",
-                  activeSection === link.href.substring(1) && 'text-primary'
-                )}
-              >
-                {link.text}
-              </a>
-            ))}
-          </nav>
-          <GlassButton size="lg">Start a Project</GlassButton>
-        </div>
-      </div>
-
-      
       {/* Title */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
         <ScrambledTitle />
