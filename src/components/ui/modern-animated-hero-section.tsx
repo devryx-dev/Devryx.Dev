@@ -194,7 +194,7 @@ const RainingLetters: React.FC = () => {
       {/* Title */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
         <ScrambledTitle />
-        <p className="text-muted-foreground text-lg mt-4 text-center">
+        <p className="text-primary text-lg mt-4 text-center animate-pulse">
           We engineer high-performance web experiences.
         </p>
       </div>
