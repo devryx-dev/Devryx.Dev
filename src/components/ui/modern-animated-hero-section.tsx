@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect, useCallback, useRef } from "react"
-import { Button } from "@/components/ui/button"
+import { GlassButton } from "@/components/ui/glass-button"
 
 interface Character {
   char: string
@@ -193,7 +193,7 @@ const RainingLetters: React.FC = () => {
   return (
     <div className="relative w-full h-screen bg-background overflow-hidden">
       <div className="absolute top-4 right-4 z-30">
-        <Button>Start a Project</Button>
+        <GlassButton>Start a Project</GlassButton>
       </div>
 
       {/* Title */}
