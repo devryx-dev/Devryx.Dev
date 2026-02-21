@@ -1,0 +1,104 @@
+"use client";
+
+import React from 'react';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+const projects = [
+  {
+    id: "1",
+    name: "Project Alpha",
+    description: "A headless e-commerce platform engineered for sub-second load times and a seamless user experience.",
+    tags: ["Next.js", "Firebase", "Performance Optimization"],
+    performanceMetric: "+42%",
+    performanceLabel: "Conversion Rate",
+    image: PlaceHolderImages.find(p => p.id === 'project-1'),
+  },
+  {
+    id: "2",
+    name: "Project Beta",
+    description: "A scalable SaaS application for data analytics, built to handle millions of daily events with real-time reporting.",
+    tags: ["React", "Node.js", "Data Visualization"],
+    performanceMetric: "98",
+    performanceLabel: "Lighthouse Score",
+    image: PlaceHolderImages.find(p => p.id === 'project-2'),
+  },
+  {
+    id: "3",
+    name: "Project Gamma",
+    description: "A corporate marketing site focused on brand storytelling and lead generation, achieving a perfect performance score.",
+    tags: ["Jamstack", "Contentful", "SEO"],
+    performanceMetric: "-63%",
+    performanceLabel: "Load Time",
+    image: PlaceHolderImages.find(p => p.id === 'project-3'),
+  },
+];
+
+const SelectedWork = () => {
+  return (
+    <section className="w-full bg-[#0f0f0f] py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        {/* Heading Area */}
+        <div className="max-w-3xl text-center lg:text-left">
+          <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+            Selected Work
+          </h2>
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">
+            Engineered systems built for performance, scale, and impact.
+          </p>
+        </div>
+
+        {/* Projects Grid */}
+        <div className="mt-16 space-y-16 lg:mt-20 lg:space-y-24">
+          {projects.map((project, index) => (
+            <article key={project.id} className="relative group">
+              <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+                {/* Image */}
+                <div className={`overflow-hidden rounded-2xl border border-white/10 transition-all duration-300 group-hover:shadow-[0_0_20px_theme(colors.primary/0.3)] ${index % 2 !== 0 ? 'lg:order-last' : ''}`}>
+                  {project.image && (
+                    <Image
+                      src={project.image.imageUrl}
+                      alt={project.description}
+                      data-ai-hint={project.image.imageHint}
+                      width={1200}
+                      height={800}
+                      className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  )}
+                </div>
+
+                {/* Content */}
+                <div className="transition-transform duration-300 group-hover:-translate-y-1">
+                  <h3 className="text-3xl font-bold tracking-tight text-foreground">
+                    {project.name}
+                  </h3>
+                  <p className="mt-4 text-lg leading-7 text-muted-foreground">
+                    {project.description}
+                  </p>
+                  
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {project.tags.map(tag => (
+                      <span key={tag} className="inline-block bg-primary/10 text-primary text-xs font-medium px-3 py-1.5 rounded-full">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-8">
+                    <p className="text-base font-medium text-muted-foreground">{project.performanceLabel}</p>
+                    <p className="text-5xl font-bold text-primary">{project.performanceMetric}</p>
+                  </div>
+                </div>
+              </div>
+              {index < projects.length - 1 && (
+                <hr className="absolute -bottom-8 lg:-bottom-12 w-full border-t border-white/10 lg:hidden" />
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default SelectedWork;

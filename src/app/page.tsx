@@ -1,4 +1,5 @@
 import RainingLetters from "@/components/ui/modern-animated-hero-section";
+import SelectedWork from "@/components/selected-work";
 import WhatWeBuild from "@/components/what-we-build";
 
 export default function Home() {
@@ -6,6 +7,7 @@ export default function Home() {
     <>
       <RainingLetters />
       <WhatWeBuild />
+      <SelectedWork />
     </>
   );
 }
