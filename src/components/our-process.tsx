@@ -88,7 +88,7 @@ const OurProcess = () => {
   const mobilePath = "M 1 40 V 1750";
 
   return (
-    <section ref={containerRef} className="w-full bg-[#111111] py-24 sm:py-32">
+    <section ref={containerRef} id="our-process" className="w-full bg-[#111111] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Heading Area */}
         <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">

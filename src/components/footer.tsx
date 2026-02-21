@@ -14,10 +14,11 @@ const Footer = () => {
     { 
       title: 'Navigation', 
       links: [
-        { href: '#', text: 'Services' }, 
-        { href: '#', text: 'Portfolio' }, 
-        { href: '#', text: 'Process' },
-        { href: '#', text: 'Contact' }
+        { href: '#what-we-build', text: 'Services' },
+        { href: '#selected-work', text: 'Work' },
+        { href: '#our-process', text: 'Process' },
+        { href: '#testimonials', text: 'Testimonials' },
+        { href: '#contact', text: 'Contact' }
       ] 
     },
     { 

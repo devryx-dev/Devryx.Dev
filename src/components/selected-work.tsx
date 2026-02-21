@@ -36,7 +36,7 @@ const projects = [
 
 const SelectedWork = () => {
   return (
-    <section className="w-full bg-[#0f0f0f] py-24 sm:py-32">
+    <section id="selected-work" className="w-full bg-[#0f0f0f] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Heading Area */}
         <div className="max-w-3xl text-center lg:text-left">

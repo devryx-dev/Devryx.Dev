@@ -123,9 +123,11 @@ const RainingLetters: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { href: '#', text: 'Services' },
-    { href: '#', text: 'Portfolio' },
-    { href: '#', text: 'Contact' },
+    { href: '#what-we-build', text: 'Services' },
+    { href: '#selected-work', text: 'Work' },
+    { href: '#our-process', text: 'Process' },
+    { href: '#testimonials', text: 'Testimonials' },
+    { href: '#contact', text: 'Contact' },
   ];
 
   const createCharacters = useCallback(() => {

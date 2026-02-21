@@ -5,7 +5,7 @@ import { GlassButton } from '@/components/ui/glass-button';
 
 const FinalCTA = () => {
   return (
-    <section className="relative w-full bg-background py-24 sm:py-32">
+    <section id="contact" className="relative w-full bg-background py-24 sm:py-32">
       {/* Optional subtle background effect */}
       <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-screen-2xl h-[40%] bg-gradient-to-t from-primary/5 to-transparent rounded-full blur-3xl" />
