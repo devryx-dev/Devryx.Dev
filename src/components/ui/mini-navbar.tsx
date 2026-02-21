@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 import { GlassButton } from './glass-button';
 import { cn } from '@/lib/utils';
 
-export function Navbar() {
+export function Navbar({ showCta, showNav }: { showCta?: boolean, showNav?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
@@ -18,12 +18,18 @@ export function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-30 p-4 md:p-6 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="text-xl font-bold text-foreground">
+        <a href="#" className={cn(
+          "text-xl font-bold text-foreground transition-opacity duration-500 ease-out",
+          showNav ? "opacity-100" : "opacity-0 pointer-events-none"
+        )}>
           Devryx<span className="text-primary">.dev</span>
         </a>
 
         {/* Desktop Center Nav */}
-        <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2">
+        <nav className={cn(
+          "hidden md:flex absolute left-1/2 -translate-x-1/2 transition-opacity duration-500 ease-out",
+          showNav ? "opacity-100" : "opacity-0 pointer-events-none"
+        )}>
             <div className="flex items-center space-x-6 text-sm p-3 backdrop-blur-sm border border-[#333] bg-[#1f1f1f57] rounded-full">
                 {navLinks.map((link) => (
                     <a key={link.text} href={link.href} className="text-gray-300 hover:text-primary transition-colors">
@@ -34,12 +40,18 @@ export function Navbar() {
         </nav>
         
         {/* Desktop CTA */}
-        <div className="hidden md:block">
+        <div className={cn(
+          "hidden md:block transition-opacity duration-500 ease-out",
+          showCta ? "opacity-100" : "opacity-0 pointer-events-none"
+        )}>
            <GlassButton>Start a Project</GlassButton>
         </div>
 
         {/* Mobile Hamburger Button */}
-        <div className="md:hidden">
+        <div className={cn(
+            "md:hidden transition-opacity duration-500 ease-out",
+            showNav ? "opacity-100" : "opacity-0 pointer-events-none"
+        )}>
           <button onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu" className="p-2 -mr-2 h-11 w-11 flex items-center justify-center">
             {isOpen ? <X className="h-7 w-7 text-foreground" /> : <Menu className="h-7 w-7 text-foreground" />}
           </button>

@@ -4,6 +4,7 @@ import type React from "react"
 import { useState, useEffect, useCallback, useRef } from "react"
 import { Navbar } from "@/components/ui/mini-navbar";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 
 interface Character {
   char: string
@@ -86,42 +87,49 @@ class TextScramble {
   }
 }
 
-const ScrambledTitle: React.FC<{ reduceMotion: boolean }> = ({ reduceMotion }) => {
-  const elementRef = useRef<HTMLHeadingElement>(null)
-  const scramblerRef = useRef<TextScramble | null>(null)
-  const [mounted, setMounted] = useState(false)
+interface ScrambledTitleProps {
+  reduceMotion: boolean;
+  onAnimationEnd?: () => void;
+}
+
+const ScrambledTitle: React.FC<ScrambledTitleProps> = ({ reduceMotion, onAnimationEnd }) => {
+  const elementRef = useRef<HTMLHeadingElement>(null);
+  const scramblerRef = useRef<TextScramble | null>(null);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     if (elementRef.current) {
-      scramblerRef.current = new TextScramble(elementRef.current)
-      setMounted(true)
+      scramblerRef.current = new TextScramble(elementRef.current);
+      setMounted(true);
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
     if (mounted && scramblerRef.current) {
-      const phrases = [
-        'Devryx.dev'
-      ]
+      const phrases = ['Devryx.dev'];
 
       if (reduceMotion) {
         scramblerRef.current.el.innerText = phrases[0];
+        onAnimationEnd?.();
         return;
       }
       
-      let counter = 0
+      let counter = 0;
       const next = () => {
         if (scramblerRef.current) {
           scramblerRef.current.setText(phrases[counter]).then(() => {
-            setTimeout(next, 2000)
-          })
-          counter = (counter + 1) % phrases.length
+            if (counter === 0) {
+              onAnimationEnd?.();
+            }
+            setTimeout(next, 2000);
+          });
+          counter = (counter + 1) % phrases.length;
         }
-      }
+      };
 
-      next()
+      next();
     }
-  }, [mounted, reduceMotion])
+  }, [mounted, reduceMotion, onAnimationEnd]);
 
   return (
     <h1 
@@ -129,8 +137,9 @@ const ScrambledTitle: React.FC<{ reduceMotion: boolean }> = ({ reduceMotion }) =
       className="text-5xl text-center sm:text-6xl md:text-8xl font-black tracking-wider justify-center font-code whitespace-nowrap"
     >
     </h1>
-  )
-}
+  );
+};
+
 
 const RainingLetters: React.FC = () => {
   const isMobile = useIsMobile();
@@ -138,13 +147,52 @@ const RainingLetters: React.FC = () => {
   const [characters, setCharacters] = useState<Character[]>([])
   const [activeIndices, setActiveIndices] = useState<Set<number>>(new Set())
 
+  // Animation sequencing state
+  const [titleFinished, setTitleFinished] = useState(false);
+  const [showSubheading, setShowSubheading] = useState(false);
+  const [showCta, setShowCta] = useState(false);
+  const [showNav, setShowNav] = useState(false);
+
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduceMotion(mediaQuery.matches);
-    const listener = (event: MediaQueryListEvent) => setReduceMotion(event.matches);
+    const isReduced = mediaQuery.matches;
+    setReduceMotion(isReduced);
+
+    // Instantly show everything if motion is reduced
+    if (isReduced) {
+        setTitleFinished(true);
+        setShowSubheading(true);
+        setShowCta(true);
+        setShowNav(true);
+    }
+
+    const listener = (event: MediaQueryListEvent) => {
+      setReduceMotion(event.matches);
+      if (event.matches) {
+        setTitleFinished(true);
+        setShowSubheading(true);
+        setShowCta(true);
+        setShowNav(true);
+      }
+    };
     mediaQuery.addEventListener('change', listener);
     return () => mediaQuery.removeEventListener('change', listener);
   }, []);
+
+  // The sequencing logic for non-reduced motion
+  useEffect(() => {
+    if (reduceMotion || !titleFinished) return;
+
+    const subheadingTimer = setTimeout(() => setShowSubheading(true), 300);
+    const ctaTimer = setTimeout(() => setShowCta(true), 500); // 300 + 200
+    const navTimer = setTimeout(() => setShowNav(true), 700); // 500 + 200
+
+    return () => {
+        clearTimeout(subheadingTimer);
+        clearTimeout(ctaTimer);
+        clearTimeout(navTimer);
+    };
+  }, [titleFinished, reduceMotion]);
 
   const createCharacters = useCallback(() => {
     if (reduceMotion) return [];
@@ -212,12 +260,18 @@ const RainingLetters: React.FC = () => {
 
   return (
     <div className="relative w-full min-h-screen bg-background overflow-hidden">
-      <Navbar />
+      <Navbar showCta={showCta} showNav={showNav} />
       
       {/* Title */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center w-[90%]">
-        <ScrambledTitle reduceMotion={reduceMotion} />
-        <p className="text-primary text-base md:text-lg mt-4 text-center animate-pulse">
+        <ScrambledTitle 
+          reduceMotion={reduceMotion}
+          onAnimationEnd={() => setTitleFinished(true)} 
+        />
+        <p className={cn(
+          "text-primary text-base md:text-lg mt-4 text-center animate-pulse transition-opacity duration-500 ease-out",
+          showSubheading ? "opacity-100" : "opacity-0"
+        )}>
           We engineer high-performance web experiences.
         </p>
       </div>
