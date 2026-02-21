@@ -1,3 +1,4 @@
+
 "use client"
 
 import type React from "react"
@@ -123,6 +124,9 @@ const RainingLetters: React.FC = () => {
   const [activeIndices, setActiveIndices] = useState<Set<number>>(new Set())
   const [isOpen, setIsOpen] = useState(false);
 
+  const charactersRef = useRef<Character[]>([]);
+  charactersRef.current = characters;
+
   const navLinks = [
     { href: '#what-we-build', text: 'Services' },
     { href: '#selected-work', text: 'Work' },
@@ -156,17 +160,20 @@ const RainingLetters: React.FC = () => {
 
   useEffect(() => {
     const updateActiveIndices = () => {
+      const charLength = charactersRef.current.length;
+      if (charLength === 0) return;
+      
       const newActiveIndices = new Set<number>()
       const numActive = Math.floor(Math.random() * 3) + 3
       for (let i = 0; i < numActive; i++) {
-        newActiveIndices.add(Math.floor(Math.random() * characters.length))
+        newActiveIndices.add(Math.floor(Math.random() * charLength))
       }
       setActiveIndices(newActiveIndices)
     }
 
     const flickerInterval = setInterval(updateActiveIndices, 50)
     return () => clearInterval(flickerInterval)
-  }, [characters.length])
+  }, [])
 
   useEffect(() => {
     let animationFrameId: number
@@ -286,3 +293,4 @@ const RainingLetters: React.FC = () => {
 }
 
 export default RainingLetters
+
