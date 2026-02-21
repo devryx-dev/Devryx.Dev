@@ -7,6 +7,7 @@ import { GlassButton } from "./glass-button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useActiveSection } from "@/hooks/use-active-section";
 
 interface Character {
   char: string
@@ -130,6 +131,8 @@ const RainingLetters: React.FC = () => {
     { href: '#contact', text: 'Contact' },
   ];
 
+  const activeSection = useActiveSection(navLinks);
+
   const createCharacters = useCallback(() => {
     const allChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?"
     const charCount = isMobile ? 100 : 300
@@ -224,7 +227,10 @@ const RainingLetters: React.FC = () => {
               <a
                 key={link.text}
                 href={link.href}
-                className="text-3xl font-medium text-foreground hover:text-primary"
+                className={cn(
+                  "text-3xl font-medium text-foreground hover:text-primary transition-colors",
+                  activeSection === link.href.substring(1) && 'text-primary'
+                )}
               >
                 {link.text}
               </a>
