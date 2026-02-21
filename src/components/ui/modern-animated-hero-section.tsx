@@ -15,7 +15,6 @@ interface Character {
   x: number
   y: number
   speed: number
-  isActive: boolean
 }
 
 class TextScramble {
@@ -88,6 +87,116 @@ class TextScramble {
   }
 }
 
+class RainingLettersAnimation {
+  container: HTMLElement;
+  chars: string;
+  characters: Character[];
+  charElements: HTMLSpanElement[];
+  animationFrameId: number;
+  lastFlickerTime: number;
+  flickerInterval: number;
+  isMobile: boolean;
+
+  constructor(container: HTMLElement, isMobile: boolean) {
+    this.container = container;
+    this.isMobile = isMobile;
+    this.chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?";
+    this.characters = [];
+    this.charElements = [];
+    this.animationFrameId = 0;
+    this.lastFlickerTime = 0;
+    this.flickerInterval = 100;
+    this.update = this.update.bind(this);
+  }
+
+  createCharacters() {
+    const charCount = this.isMobile ? 100 : 300;
+    for (let i = 0; i < charCount; i++) {
+      const charData: Character = {
+        char: this.chars[Math.floor(Math.random() * this.chars.length)],
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        speed: 0.1 + Math.random() * 0.3,
+      };
+      this.characters.push(charData);
+
+      const el = document.createElement('span');
+      el.textContent = charData.char;
+      el.className = "absolute text-xs transition-colors duration-100 text-muted-foreground font-light";
+      el.style.left = `${charData.x}%`;
+      el.style.top = `${charData.y}%`;
+      el.style.willChange = 'transform, top';
+      el.style.fontSize = '1.8rem';
+      el.style.opacity = '0.4';
+      el.style.transform = 'translate(-50%, -50%) scale(1)';
+      el.style.textShadow = 'none';
+
+      this.container.appendChild(el);
+      this.charElements.push(el);
+    }
+  }
+
+  update(timestamp: number) {
+    if (!this.lastFlickerTime) this.lastFlickerTime = timestamp;
+
+    const shouldFlicker = timestamp - this.lastFlickerTime > this.flickerInterval;
+    if (shouldFlicker) {
+      this.lastFlickerTime = timestamp;
+      
+      this.charElements.forEach(el => {
+         if (el.classList.contains('text-primary')) {
+            el.className = 'absolute text-xs transition-colors duration-100 text-muted-foreground font-light';
+            el.style.opacity = '0.4';
+            el.style.transform = 'translate(-50%, -50%) scale(1)';
+            el.style.textShadow = 'none';
+         }
+      });
+
+      const numActive = Math.floor(Math.random() * 3) + 3;
+      for (let i = 0; i < numActive; i++) {
+        const index = Math.floor(Math.random() * this.charElements.length);
+        const el = this.charElements[index];
+        if (el) {
+            el.className = 'absolute text-base transition-colors duration-100 scale-125 z-10 font-bold animate-pulse text-primary';
+            el.style.opacity = '1';
+            el.style.transform = 'translate(-50%, -50%) scale(1.25)';
+            el.style.textShadow = '0 0 8px rgba(255,255,255,0.8), 0 0 12px rgba(255,255,255,0.4)';
+        }
+      }
+    }
+
+    this.characters.forEach((char, index) => {
+      char.y += char.speed;
+      if (char.y >= 100) {
+        char.y = -5;
+        char.x = Math.random() * 100;
+        char.char = this.chars[Math.floor(Math.random() * this.chars.length)];
+        this.charElements[index].textContent = char.char;
+        this.charElements[index].style.left = `${char.x}%`;
+      }
+      
+      this.charElements[index].style.top = `${char.y}%`;
+    });
+
+    this.animationFrameId = requestAnimationFrame(this.update);
+  }
+
+  start() {
+    this.stop();
+    this.createCharacters();
+    this.animationFrameId = requestAnimationFrame(this.update);
+  }
+
+  stop() {
+    cancelAnimationFrame(this.animationFrameId);
+    if (this.container) {
+      this.container.innerHTML = '';
+      this.characters = [];
+      this.charElements = [];
+    }
+  }
+}
+
 const ScrambledTitle = () => {
     const elementRef = useRef<HTMLHeadingElement>(null);
     const scramblerRef = useRef<TextScramble | null>(null);
@@ -100,7 +209,7 @@ const ScrambledTitle = () => {
             const next = () => {
                 if (scramblerRef.current) {
                     scramblerRef.current.setText(phrases[counter]).then(() => {
-                        setTimeout(next, 2000);
+                        setTimeout(next, 8000); // Increased duration
                     });
                     counter = (counter + 1) % phrases.length;
                 }
@@ -120,9 +229,9 @@ const ScrambledTitle = () => {
 
 
 const RainingLetters: React.FC = () => {
-  const isMobile = useIsMobile()
-  const [characters, setCharacters] = useState<Character[]>([])
+  const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
+  const rainingLettersContainerRef = useRef<HTMLDivElement>(null);
 
   const navLinks = [
     { href: '#what-we-build', text: 'Services' },
@@ -133,80 +242,18 @@ const RainingLetters: React.FC = () => {
   ];
 
   const activeSection = useActiveSection(navLinks);
+  
+  useEffect(() => {
+    if (rainingLettersContainerRef.current && isMobile !== undefined) {
+      const animation = new RainingLettersAnimation(rainingLettersContainerRef.current, isMobile);
+      animation.start();
 
-  const createCharacters = useCallback(() => {
-    const allChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?"
-    const charCount = isMobile ? 100 : 300
-    const newCharacters: Character[] = []
-
-    for (let i = 0; i < charCount; i++) {
-      newCharacters.push({
-        char: allChars[Math.floor(Math.random() * allChars.length)],
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        speed: 0.1 + Math.random() * 0.3,
-        isActive: false,
-      })
+      return () => {
+        animation.stop();
+      };
     }
+  }, [isMobile]);
 
-    return newCharacters
-  }, [isMobile])
-
-  useEffect(() => {
-    setCharacters(createCharacters())
-  }, [createCharacters])
-
-  const animationFrameIdRef = useRef<number>();
-  const lastFlickerTimeRef = useRef(0);
-  const flickerInterval = 50; // ms
-
-  useEffect(() => {
-    const allChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?";
-
-    const updateAnimations = (timestamp: number) => {
-      if (lastFlickerTimeRef.current === 0) {
-        lastFlickerTimeRef.current = timestamp;
-      }
-      
-      const shouldFlicker = timestamp - lastFlickerTimeRef.current > flickerInterval;
-      if (shouldFlicker) {
-        lastFlickerTimeRef.current = timestamp;
-      }
-
-      setCharacters(prevChars => {
-        let activeIndices = new Set<number>();
-        if (shouldFlicker && prevChars.length > 0) {
-          const numActive = Math.floor(Math.random() * 3) + 3;
-          for (let i = 0; i < numActive; i++) {
-            activeIndices.add(Math.floor(Math.random() * prevChars.length));
-          }
-        }
-
-        return prevChars.map((char, index) => {
-          const newY = char.y + char.speed;
-          const isOffscreen = newY >= 100;
-
-          return {
-            ...char,
-            y: isOffscreen ? -5 : newY,
-            x: isOffscreen ? Math.random() * 100 : char.x,
-            char: isOffscreen ? allChars[Math.floor(Math.random() * allChars.length)] : char.char,
-            isActive: shouldFlicker ? activeIndices.has(index) : false,
-          };
-        });
-      });
-
-      animationFrameIdRef.current = requestAnimationFrame(updateAnimations);
-    };
-
-    animationFrameIdRef.current = requestAnimationFrame(updateAnimations);
-
-    return () => {
-      if (animationFrameIdRef.current) {
-        cancelAnimationFrame(animationFrameIdRef.current);
-      }
-    };
-  }, []);
 
   return (
     <div className="relative w-full min-h-screen bg-background overflow-hidden">
@@ -265,31 +312,8 @@ const RainingLetters: React.FC = () => {
         </p>
       </div>
 
-      {/* Raining Characters */}
-      {characters.map((char, index) => (
-        <span
-          key={index}
-          className={`absolute text-xs transition-colors duration-100 ${
-            char.isActive
-              ? "text-primary text-base scale-125 z-10 font-bold animate-pulse"
-              : "text-muted-foreground font-light"
-          }`}
-          style={{
-            left: `${char.x}%`,
-            top: `${char.y}%`,
-            transform: `translate(-50%, -50%) ${char.isActive ? 'scale(1.25)' : 'scale(1)'}`,
-            textShadow: char.isActive 
-              ? '0 0 8px rgba(255,255,255,0.8), 0 0 12px rgba(255,255,255,0.4)' 
-              : 'none',
-            opacity: char.isActive ? 1 : 0.4,
-            transition: 'color 0.1s, transform 0.1s, text-shadow 0.1s',
-            willChange: 'transform, top',
-            fontSize: '1.8rem'
-          }}
-        >
-          {char.char}
-        </span>
-      ))}
+      {/* Raining Characters Container */}
+      <div ref={rainingLettersContainerRef} className="absolute inset-0 z-0" />
 
       <style jsx global>{`
         .dud {
