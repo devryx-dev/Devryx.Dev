@@ -1,4 +1,3 @@
-
 "use client"
 
 import type React from "react"
@@ -6,7 +5,7 @@ import { useState, useEffect, useCallback, useRef } from "react"
 import { Navbar } from "@/components/ui/mini-navbar";
 import { GlassButton } from "./glass-button";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useActiveSection } from "@/hooks/use-active-section";
 
@@ -314,6 +313,14 @@ const RainingLetters: React.FC = () => {
 
       {/* Raining Characters Container */}
       <div ref={rainingLettersContainerRef} className="absolute inset-0 z-0" />
+
+      {/* Scroll Down Button */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20">
+        <a href="#what-we-build" aria-label="Scroll to next section">
+          <ChevronDown className="w-10 h-10 text-foreground/50 animate-bounce transition-colors hover:text-primary" />
+        </a>
+      </div>
+
 
       <style jsx global>{`
         .dud {
