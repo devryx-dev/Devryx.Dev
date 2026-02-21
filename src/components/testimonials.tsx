@@ -43,7 +43,7 @@ const Testimonials = () => {
   return (
     <section id="testimonials" className="w-full bg-[#141414] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
+        <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             What Our Clients Say
           </h2>
