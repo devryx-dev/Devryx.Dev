@@ -4,6 +4,7 @@ import WhatWeBuild from "@/components/what-we-build";
 import OurProcess from "@/components/our-process";
 import Testimonials from "@/components/testimonials";
 import FinalCTA from "@/components/final-cta";
+import Footer from "@/components/footer";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <OurProcess />
       <Testimonials />
       <FinalCTA />
+      <Footer />
     </>
   );
 }
