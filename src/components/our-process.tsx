@@ -41,19 +41,20 @@ const Step = ({ step, index, scrollYProgress }) => {
   const isEven = index % 2 === 0;
 
   // Each step's animation is tied to a segment of the overall scroll progress.
-  const start = (index / processSteps.length) * 0.85; // Start animation a bit earlier in the scroll
+  const start = index / processSteps.length;
   const end = start + (1 / processSteps.length);
 
   const opacity = useTransform(scrollYProgress, [start, end], [0, 1]);
   const scale = useTransform(scrollYProgress, [start, end], [0.95, 1]);
+  const y = useTransform(scrollYProgress, [start, end], [30, 0]);
 
   return (
     <motion.div
-      style={{ opacity, scale }}
+      style={{ opacity, scale, y }}
       className="relative flex flex-col items-center gap-8 md:flex-row md:justify-between"
     >
       {/* Content Card */}
-      <div className={`md:w-5/12 ${!isEven ? 'md:order-3 text-left' : 'md:order-1 text-right'}`}>
+      <div className={`md:w-5/12 text-center ${!isEven ? 'md:order-3 md:text-left' : 'md:order-1 md:text-right'}`}>
         <div className="group rounded-2xl border border-white/10 bg-black/20 p-8 backdrop-blur-sm transition-all duration-300 hover:border-primary/30">
           <h3 className="text-xl font-semibold text-foreground">{step.title}</h3>
           <p className="mt-2 text-base text-muted-foreground">{step.description}</p>
@@ -83,14 +84,14 @@ const OurProcess = () => {
 
   const pathLength = useTransform(scrollYProgress, [0, 0.95], [0, 1]);
 
-  const desktopPath = "M 250 40 V 170 C 250 250, 50 250, 50 330 V 490 C 50 570, 250 570, 250 650 V 810 C 250 890, 450 890, 450 970 V 1130 C 450 1210, 250 1210, 250 1290 V 1450 C 250 1530, 50 1530, 50 1610 V 1750";
+  const desktopPath = "M 250 40 V 1750";
   const mobilePath = "M 1 40 V 1750";
 
   return (
     <section ref={containerRef} className="w-full bg-[#111111] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Heading Area */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
           <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             How We Turn Ideas Into High-Performance Solutions
           </h2>
