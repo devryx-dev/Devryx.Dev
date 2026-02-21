@@ -3,7 +3,9 @@
 import type React from "react"
 import { useState, useEffect, useCallback, useRef } from "react"
 import { Navbar } from "@/components/ui/mini-navbar";
+import { GlassButton } from "./glass-button";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface Character {
@@ -42,7 +44,6 @@ class TextScramble {
     const length = Math.max(oldText.length, newText.length)
     const promise = new Promise<void>((resolve) => this.resolve = resolve)
     this.queue = []
-    
     for (let i = 0; i < length; i++) {
       const from = oldText[i] || ''
       const to = newText[i] || ''
@@ -50,7 +51,6 @@ class TextScramble {
       const end = start + Math.floor(Math.random() * 40)
       this.queue.push({ from, to, start, end })
     }
-    
     cancelAnimationFrame(this.frameRequest)
     this.frame = 0
     this.update()
@@ -60,7 +60,6 @@ class TextScramble {
   update() {
     let output = ''
     let complete = 0
-    
     for (let i = 0, n = this.queue.length; i < n; i++) {
       let { from, to, start, end, char } = this.queue[i]
       if (this.frame >= end) {
@@ -76,7 +75,6 @@ class TextScramble {
         output += from
       }
     }
-    
     this.el.innerHTML = output
     if (complete === this.queue.length) {
       this.resolve()
@@ -87,116 +85,50 @@ class TextScramble {
   }
 }
 
-interface ScrambledTitleProps {
-  reduceMotion: boolean;
-  onAnimationEnd?: () => void;
-}
+const ScrambledTitle = () => {
+    const elementRef = useRef<HTMLHeadingElement>(null);
+    const scramblerRef = useRef<TextScramble | null>(null);
 
-const ScrambledTitle: React.FC<ScrambledTitleProps> = ({ reduceMotion, onAnimationEnd }) => {
-  const elementRef = useRef<HTMLHeadingElement>(null);
-  const scramblerRef = useRef<TextScramble | null>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    if (elementRef.current) {
-      scramblerRef.current = new TextScramble(elementRef.current);
-      setMounted(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (mounted && scramblerRef.current) {
-      const phrases = ['Devryx.dev'];
-
-      if (reduceMotion) {
-        scramblerRef.current.el.innerText = phrases[0];
-        onAnimationEnd?.();
-        return;
-      }
-      
-      let counter = 0;
-      const next = () => {
-        if (scramblerRef.current) {
-          scramblerRef.current.setText(phrases[counter]).then(() => {
-            if (counter === 0) {
-              onAnimationEnd?.();
-            }
-            setTimeout(next, 2000);
-          });
-          counter = (counter + 1) % phrases.length;
+    useEffect(() => {
+        if (elementRef.current) {
+            scramblerRef.current = new TextScramble(elementRef.current);
+            const phrases = ['Devryx.dev'];
+            let counter = 0;
+            const next = () => {
+                if (scramblerRef.current) {
+                    scramblerRef.current.setText(phrases[counter]).then(() => {
+                        setTimeout(next, 2000);
+                    });
+                    counter = (counter + 1) % phrases.length;
+                }
+            };
+            next();
         }
-      };
+    }, []);
 
-      next();
-    }
-  }, [mounted, reduceMotion, onAnimationEnd]);
-
-  return (
-    <h1 
-      ref={elementRef}
-      className="text-5xl text-center sm:text-6xl md:text-8xl font-black tracking-wider justify-center font-code whitespace-nowrap"
-    >
-    </h1>
-  );
+    return (
+        <h1 
+            ref={elementRef}
+            className="text-8xl text-center font-black tracking-wider justify-center font-code whitespace-nowrap"
+        >
+        </h1>
+    );
 };
 
 
 const RainingLetters: React.FC = () => {
-  const isMobile = useIsMobile();
-  const [reduceMotion, setReduceMotion] = useState(false);
+  const isMobile = useIsMobile()
   const [characters, setCharacters] = useState<Character[]>([])
   const [activeIndices, setActiveIndices] = useState<Set<number>>(new Set())
+  const [isOpen, setIsOpen] = useState(false);
 
-  // Animation sequencing state
-  const [titleFinished, setTitleFinished] = useState(false);
-  const [showSubheading, setShowSubheading] = useState(false);
-  const [showCta, setShowCta] = useState(false);
-  const [showNav, setShowNav] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const isReduced = mediaQuery.matches;
-    setReduceMotion(isReduced);
-
-    // Instantly show everything if motion is reduced
-    if (isReduced) {
-        setTitleFinished(true);
-        setShowSubheading(true);
-        setShowCta(true);
-        setShowNav(true);
-    }
-
-    const listener = (event: MediaQueryListEvent) => {
-      setReduceMotion(event.matches);
-      if (event.matches) {
-        setTitleFinished(true);
-        setShowSubheading(true);
-        setShowCta(true);
-        setShowNav(true);
-      }
-    };
-    mediaQuery.addEventListener('change', listener);
-    return () => mediaQuery.removeEventListener('change', listener);
-  }, []);
-
-  // The sequencing logic for non-reduced motion
-  useEffect(() => {
-    if (reduceMotion || !titleFinished) return;
-
-    const subheadingTimer = setTimeout(() => setShowSubheading(true), 300);
-    const ctaTimer = setTimeout(() => setShowCta(true), 500); // 300 + 200
-    const navTimer = setTimeout(() => setShowNav(true), 700); // 500 + 200
-
-    return () => {
-        clearTimeout(subheadingTimer);
-        clearTimeout(ctaTimer);
-        clearTimeout(navTimer);
-    };
-  }, [titleFinished, reduceMotion]);
+  const navLinks = [
+    { href: '#', text: 'Services' },
+    { href: '#', text: 'Portfolio' },
+    { href: '#', text: 'Contact' },
+  ];
 
   const createCharacters = useCallback(() => {
-    if (reduceMotion) return [];
-    
     const allChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?"
     const charCount = isMobile ? 100 : 300
     const newCharacters: Character[] = []
@@ -211,15 +143,13 @@ const RainingLetters: React.FC = () => {
     }
 
     return newCharacters
-  }, [isMobile, reduceMotion])
+  }, [isMobile])
 
   useEffect(() => {
     setCharacters(createCharacters())
   }, [createCharacters])
 
   useEffect(() => {
-    if (reduceMotion) return;
-
     const updateActiveIndices = () => {
       const newActiveIndices = new Set<number>()
       const numActive = Math.floor(Math.random() * 3) + 3
@@ -231,10 +161,9 @@ const RainingLetters: React.FC = () => {
 
     const flickerInterval = setInterval(updateActiveIndices, 50)
     return () => clearInterval(flickerInterval)
-  }, [characters.length, reduceMotion])
+  }, [characters.length])
 
   useEffect(() => {
-    if (reduceMotion) return;
     let animationFrameId: number
 
     const updatePositions = () => {
@@ -256,28 +185,64 @@ const RainingLetters: React.FC = () => {
 
     animationFrameId = requestAnimationFrame(updatePositions)
     return () => cancelAnimationFrame(animationFrameId)
-  }, [reduceMotion])
+  }, [])
 
   return (
     <div className="relative w-full min-h-screen bg-background overflow-hidden">
-      <Navbar showCta={showCta} showNav={showNav} />
+      <header className="fixed top-0 left-0 right-0 z-30 p-4 md:p-6 flex items-center justify-between">
+        <a href="#" className="text-xl font-bold text-foreground">
+          Devryx<span className="text-primary">.dev</span>
+        </a>
+        
+        <Navbar />
+        
+        <div className="hidden md:block">
+          <GlassButton>Start a Project</GlassButton>
+        </div>
+
+        {/* Mobile Hamburger Button */}
+        <div className="md:hidden">
+          <button onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu" className="p-2 -mr-2">
+            {isOpen ? <X className="h-6 w-6 text-foreground" /> : <Menu className="h-6 w-6 text-foreground" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Menu Overlay */}
+      <div
+        className={cn(
+          'fixed inset-0 z-20 h-screen w-full transform bg-background/90 backdrop-blur-lg transition-transform duration-300 ease-in-out md:hidden',
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        )}
+        onClick={() => setIsOpen(false)}
+      >
+        <div className="flex h-full flex-col items-center justify-center space-y-10">
+          <nav className="flex flex-col items-center space-y-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.text}
+                href={link.href}
+                className="text-3xl font-medium text-foreground hover:text-primary"
+              >
+                {link.text}
+              </a>
+            ))}
+          </nav>
+          <GlassButton size="lg">Start a Project</GlassButton>
+        </div>
+      </div>
+
       
       {/* Title */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center w-[90%]">
-        <ScrambledTitle 
-          reduceMotion={reduceMotion}
-          onAnimationEnd={() => setTitleFinished(true)} 
-        />
-        <p className={cn(
-          "text-primary text-base md:text-lg mt-4 text-center animate-pulse transition-opacity duration-500 ease-out",
-          showSubheading ? "opacity-100" : "opacity-0"
-        )}>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+        <ScrambledTitle />
+        <p className="text-primary text-lg mt-4 text-center animate-pulse">
           We engineer high-performance web experiences.
         </p>
       </div>
 
       {/* Raining Characters */}
-      {!reduceMotion && characters.map((char, index) => (
+      {characters.map((char, index) => (
         <span
           key={index}
           className={`absolute text-xs transition-colors duration-100 ${
