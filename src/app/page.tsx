@@ -130,8 +130,6 @@ export default function Home() {
       </AnimatePresence>
 
       <main>
-        {/* This spacer pushes the main content down, so it starts exactly below the hero */}
-        <div className="h-screen w-full" />
         <WhatWeBuild />
         <SelectedWork />
         <OurProcess />
