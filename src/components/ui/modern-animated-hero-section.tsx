@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect, useCallback, useRef } from "react"
+import { Button } from "@/components/ui/button"
 
 interface Character {
   char: string
@@ -191,6 +192,10 @@ const RainingLetters: React.FC = () => {
 
   return (
     <div className="relative w-full h-screen bg-background overflow-hidden">
+      <div className="absolute top-4 right-4 z-30">
+        <Button>Start a Project</Button>
+      </div>
+
       {/* Title */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
         <ScrambledTitle />
