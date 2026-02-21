@@ -121,7 +121,7 @@ const ScrambledTitle: React.FC = () => {
   return (
     <h1 
       ref={elementRef}
-      className="text-foreground text-5xl font-black tracking-wider justify-center font-code whitespace-nowrap"
+      className="text-foreground text-6xl font-black tracking-wider justify-center font-code whitespace-nowrap"
     >
     </h1>
   )
