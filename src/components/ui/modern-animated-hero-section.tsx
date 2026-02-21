@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect, useCallback, useRef } from "react"
-import { GlassButton } from "@/components/ui/glass-button"
+import { Navbar } from "@/components/ui/mini-navbar";
 
 interface Character {
   char: string
@@ -192,12 +192,7 @@ const RainingLetters: React.FC = () => {
 
   return (
     <div className="relative w-full h-screen bg-background overflow-hidden">
-      <nav className="absolute top-0 left-0 right-0 z-30 p-4 flex justify-between items-center">
-        <div className="text-xl font-bold text-foreground">
-          Devryx<span className="text-primary">.dev</span>
-        </div>
-        <GlassButton>Start a Project</GlassButton>
-      </nav>
+      <Navbar />
 
       {/* Title */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
