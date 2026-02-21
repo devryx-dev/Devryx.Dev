@@ -2,21 +2,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 
-const AnimatedNavLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
-  const defaultTextColor = 'text-gray-300';
-  const hoverTextColor = 'text-white';
-  const textSizeClass = 'text-sm';
-
-  return (
-    <a href={href} className={`group relative inline-block overflow-hidden h-5 flex items-center ${textSizeClass}`}>
-      <div className="flex flex-col transition-transform duration-300 ease-out transform group-hover:-translate-y-1/2">
-        <span className={defaultTextColor}>{children}</span>
-        <span className={hoverTextColor}>{children}</span>
-      </div>
-    </a>
-  );
-};
-
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [headerShapeClass, setHeaderShapeClass] = useState('rounded-full');
@@ -53,9 +38,9 @@ export function Navbar() {
 
       <div className="flex items-center justify-center">
         <nav className="flex items-center space-x-6 text-sm">
-          <AnimatedNavLink href="#">Services</AnimatedNavLink>
-          <AnimatedNavLink href="#">Portfolio</AnimatedNavLink>
-          <AnimatedNavLink href="#">Contact</AnimatedNavLink>
+          <a href="#" className="text-gray-300 hover:text-primary transition-colors">Services</a>
+          <a href="#" className="text-gray-300 hover:text-primary transition-colors">Portfolio</a>
+          <a href="#" className="text-gray-300 hover:text-primary transition-colors">Contact</a>
         </nav>
       </div>
     </header>
