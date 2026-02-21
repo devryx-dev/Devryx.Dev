@@ -121,7 +121,7 @@ const ScrambledTitle: React.FC = () => {
   return (
     <h1 
       ref={elementRef}
-      className="text-foreground text-6xl font-black tracking-wider justify-center font-code whitespace-nowrap"
+      className="text-foreground text-7xl font-black tracking-wider justify-center font-code whitespace-nowrap"
     >
     </h1>
   )
@@ -192,6 +192,11 @@ const RainingLetters: React.FC = () => {
 
   return (
     <div className="relative w-full h-screen bg-background overflow-hidden">
+      <div className="absolute top-6 left-6 z-30">
+        <a href="#" className="text-xl font-bold text-foreground">
+          Devryx<span className="text-primary">.dev</span>
+        </a>
+      </div>
       <Navbar />
       <div className="absolute top-6 right-6 z-30">
         <GlassButton>Start a Project</GlassButton>
