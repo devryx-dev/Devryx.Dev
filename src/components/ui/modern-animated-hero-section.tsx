@@ -3,6 +3,7 @@
 import type React from "react"
 import { useState, useEffect, useCallback, useRef } from "react"
 import { Navbar } from "@/components/ui/mini-navbar";
+import { GlassButton } from "@/components/ui/glass-button";
 
 interface Character {
   char: string
@@ -120,9 +121,8 @@ const ScrambledTitle: React.FC = () => {
   return (
     <h1 
       ref={elementRef}
-      className="text-foreground text-8xl font-black tracking-wider justify-center font-code whitespace-nowrap"
+      className="text-foreground text-5xl font-black tracking-wider justify-center font-code whitespace-nowrap"
     >
-      Devryx.dev
     </h1>
   )
 }
@@ -193,6 +193,9 @@ const RainingLetters: React.FC = () => {
   return (
     <div className="relative w-full h-screen bg-background overflow-hidden">
       <Navbar />
+      <div className="absolute top-6 right-6 z-30">
+        <GlassButton>Start a Project</GlassButton>
+      </div>
 
       {/* Title */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
