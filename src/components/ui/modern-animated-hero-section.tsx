@@ -3,7 +3,7 @@
 import type React from "react"
 import { useState, useEffect, useCallback, useRef } from "react"
 import { Navbar } from "@/components/ui/mini-navbar";
-import { GlassButton } from "@/components/ui/glass-button";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Character {
   char: string
@@ -86,13 +86,13 @@ class TextScramble {
   }
 }
 
-const ScrambledTitle: React.FC = () => {
+const ScrambledTitle: React.FC<{ reduceMotion: boolean }> = ({ reduceMotion }) => {
   const elementRef = useRef<HTMLHeadingElement>(null)
   const scramblerRef = useRef<TextScramble | null>(null)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    if (elementRef.current && !scramblerRef.current) {
+    if (elementRef.current) {
       scramblerRef.current = new TextScramble(elementRef.current)
       setMounted(true)
     }
@@ -103,6 +103,11 @@ const ScrambledTitle: React.FC = () => {
       const phrases = [
         'Devryx.dev'
       ]
+
+      if (reduceMotion) {
+        scramblerRef.current.el.innerText = phrases[0];
+        return;
+      }
       
       let counter = 0
       const next = () => {
@@ -116,24 +121,36 @@ const ScrambledTitle: React.FC = () => {
 
       next()
     }
-  }, [mounted])
+  }, [mounted, reduceMotion])
 
   return (
     <h1 
       ref={elementRef}
-      className="text-foreground text-7xl font-black tracking-wider justify-center font-code whitespace-nowrap"
+      className="text-5xl text-center sm:text-6xl md:text-8xl font-black tracking-wider justify-center font-code whitespace-nowrap"
     >
     </h1>
   )
 }
 
 const RainingLetters: React.FC = () => {
+  const isMobile = useIsMobile();
+  const [reduceMotion, setReduceMotion] = useState(false);
   const [characters, setCharacters] = useState<Character[]>([])
   const [activeIndices, setActiveIndices] = useState<Set<number>>(new Set())
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduceMotion(mediaQuery.matches);
+    const listener = (event: MediaQueryListEvent) => setReduceMotion(event.matches);
+    mediaQuery.addEventListener('change', listener);
+    return () => mediaQuery.removeEventListener('change', listener);
+  }, []);
+
   const createCharacters = useCallback(() => {
+    if (reduceMotion) return [];
+    
     const allChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?"
-    const charCount = 300
+    const charCount = isMobile ? 100 : 300
     const newCharacters: Character[] = []
 
     for (let i = 0; i < charCount; i++) {
@@ -146,13 +163,15 @@ const RainingLetters: React.FC = () => {
     }
 
     return newCharacters
-  }, [])
+  }, [isMobile, reduceMotion])
 
   useEffect(() => {
     setCharacters(createCharacters())
   }, [createCharacters])
 
   useEffect(() => {
+    if (reduceMotion) return;
+
     const updateActiveIndices = () => {
       const newActiveIndices = new Set<number>()
       const numActive = Math.floor(Math.random() * 3) + 3
@@ -164,9 +183,10 @@ const RainingLetters: React.FC = () => {
 
     const flickerInterval = setInterval(updateActiveIndices, 50)
     return () => clearInterval(flickerInterval)
-  }, [characters.length])
+  }, [characters.length, reduceMotion])
 
   useEffect(() => {
+    if (reduceMotion) return;
     let animationFrameId: number
 
     const updatePositions = () => {
@@ -188,30 +208,22 @@ const RainingLetters: React.FC = () => {
 
     animationFrameId = requestAnimationFrame(updatePositions)
     return () => cancelAnimationFrame(animationFrameId)
-  }, [])
+  }, [reduceMotion])
 
   return (
-    <div className="relative w-full h-screen bg-background overflow-hidden">
-      <div className="absolute top-6 left-6 z-30">
-        <a href="#" className="text-xl font-bold text-foreground">
-          Devryx<span className="text-primary">.dev</span>
-        </a>
-      </div>
+    <div className="relative w-full min-h-screen bg-background overflow-hidden">
       <Navbar />
-      <div className="absolute top-6 right-6 z-30">
-        <GlassButton>Start a Project</GlassButton>
-      </div>
-
+      
       {/* Title */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
-        <ScrambledTitle />
-        <p className="text-primary text-lg mt-4 text-center animate-pulse">
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center w-[90%]">
+        <ScrambledTitle reduceMotion={reduceMotion} />
+        <p className="text-primary text-base md:text-lg mt-4 text-center animate-pulse">
           We engineer high-performance web experiences.
         </p>
       </div>
 
       {/* Raining Characters */}
-      {characters.map((char, index) => (
+      {!reduceMotion && characters.map((char, index) => (
         <span
           key={index}
           className={`absolute text-xs transition-colors duration-100 ${

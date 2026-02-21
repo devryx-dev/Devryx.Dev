@@ -1,48 +1,74 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { GlassButton } from './glass-button';
+import { cn } from '@/lib/utils';
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [headerShapeClass, setHeaderShapeClass] = useState('rounded-full');
-  const shapeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  useEffect(() => {
-    if (shapeTimeoutRef.current) {
-      clearTimeout(shapeTimeoutRef.current);
-    }
-
-    if (isOpen) {
-      setHeaderShapeClass('rounded-xl');
-    } else {
-      shapeTimeoutRef.current = setTimeout(() => {
-        setHeaderShapeClass('rounded-full');
-      }, 300);
-    }
-
-    return () => {
-      if (shapeTimeoutRef.current) {
-        clearTimeout(shapeTimeoutRef.current);
-      }
-    };
-  }, [isOpen]);
+  const navLinks = [
+    { href: '#', text: 'Services' },
+    { href: '#', text: 'Portfolio' },
+    { href: '#', text: 'Contact' },
+  ];
 
   return (
-    <header className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-20
-                       flex flex-col items-center
-                       pl-6 pr-6 py-3 backdrop-blur-sm
-                       ${headerShapeClass}
-                       border border-[#333] bg-[#1f1f1f57]
-                       w-auto
-                       transition-[border-radius] duration-300 ease-in-out`}>
+    <>
+      <header className="fixed top-0 left-0 right-0 z-30 p-4 md:p-6 flex items-center justify-between">
+        {/* Logo */}
+        <a href="#" className="text-xl font-bold text-foreground">
+          Devryx<span className="text-primary">.dev</span>
+        </a>
 
-      <div className="flex items-center justify-center">
-        <nav className="flex items-center space-x-6 text-sm">
-          <a href="#" className="text-gray-300 hover:text-primary transition-colors">Services</a>
-          <a href="#" className="text-gray-300 hover:text-primary transition-colors">Portfolio</a>
-          <a href="#" className="text-gray-300 hover:text-primary transition-colors">Contact</a>
+        {/* Desktop Center Nav */}
+        <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2">
+            <div className="flex items-center space-x-6 text-sm p-3 backdrop-blur-sm border border-[#333] bg-[#1f1f1f57] rounded-full">
+                {navLinks.map((link) => (
+                    <a key={link.href} href={link.href} className="text-gray-300 hover:text-primary transition-colors">
+                    {link.text}
+                    </a>
+                ))}
+            </div>
         </nav>
+        
+        {/* Desktop CTA */}
+        <div className="hidden md:block">
+           <GlassButton>Start a Project</GlassButton>
+        </div>
+
+        {/* Mobile Hamburger Button */}
+        <div className="md:hidden">
+          <button onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu" className="p-2 -mr-2 h-11 w-11 flex items-center justify-center">
+            {isOpen ? <X className="h-7 w-7 text-foreground" /> : <Menu className="h-7 w-7 text-foreground" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Menu Overlay */}
+      <div
+        className={cn(
+          'fixed inset-0 z-20 h-screen w-full transform bg-background/90 backdrop-blur-lg transition-transform duration-300 ease-in-out md:hidden',
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        )}
+        onClick={() => setIsOpen(false)}
+      >
+        <div className="flex h-full flex-col items-center justify-center space-y-10">
+          <nav className="flex flex-col items-center space-y-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-3xl font-medium text-foreground hover:text-primary"
+              >
+                {link.text}
+              </a>
+            ))}
+          </nav>
+          <GlassButton size="lg">Start a Project</GlassButton>
+        </div>
       </div>
-    </header>
+    </>
   );
 }
