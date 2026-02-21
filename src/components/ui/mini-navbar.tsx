@@ -26,7 +26,7 @@ export function Navbar() {
         <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2">
             <div className="flex items-center space-x-6 text-sm p-3 backdrop-blur-sm border border-[#333] bg-[#1f1f1f57] rounded-full">
                 {navLinks.map((link) => (
-                    <a key={link.href} href={link.href} className="text-gray-300 hover:text-primary transition-colors">
+                    <a key={link.text} href={link.href} className="text-gray-300 hover:text-primary transition-colors">
                     {link.text}
                     </a>
                 ))}
@@ -58,7 +58,7 @@ export function Navbar() {
           <nav className="flex flex-col items-center space-y-8">
             {navLinks.map((link) => (
               <a
-                key={link.href}
+                key={link.text}
                 href={link.href}
                 className="text-3xl font-medium text-foreground hover:text-primary"
               >
