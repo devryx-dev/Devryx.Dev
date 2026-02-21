@@ -15,6 +15,7 @@ interface Character {
   x: number
   y: number
   speed: number
+  isActive: boolean
 }
 
 class TextScramble {
@@ -121,11 +122,7 @@ const ScrambledTitle = () => {
 const RainingLetters: React.FC = () => {
   const isMobile = useIsMobile()
   const [characters, setCharacters] = useState<Character[]>([])
-  const [activeIndices, setActiveIndices] = useState<Set<number>>(new Set())
   const [isOpen, setIsOpen] = useState(false);
-
-  const charactersRef = useRef<Character[]>([]);
-  charactersRef.current = characters;
 
   const navLinks = [
     { href: '#what-we-build', text: 'Services' },
@@ -148,6 +145,7 @@ const RainingLetters: React.FC = () => {
         x: Math.random() * 100,
         y: Math.random() * 100,
         speed: 0.1 + Math.random() * 0.3,
+        isActive: false,
       })
     }
 
@@ -158,46 +156,52 @@ const RainingLetters: React.FC = () => {
     setCharacters(createCharacters())
   }, [createCharacters])
 
+  const lastFlickerTimeRef = useRef(0);
+  const flickerInterval = 50; // 50ms
+
   useEffect(() => {
-    const updateActiveIndices = () => {
-      const charLength = charactersRef.current.length;
-      if (charLength === 0) return;
-      
-      const newActiveIndices = new Set<number>()
-      const numActive = Math.floor(Math.random() * 3) + 3
-      for (let i = 0; i < numActive; i++) {
-        newActiveIndices.add(Math.floor(Math.random() * charLength))
+    let animationFrameId: number;
+
+    const updateAnimations = (timestamp: number) => {
+      const shouldFlicker = timestamp - lastFlickerTimeRef.current > flickerInterval;
+      if (shouldFlicker) {
+        lastFlickerTimeRef.current = timestamp;
       }
-      setActiveIndices(newActiveIndices)
-    }
 
-    const flickerInterval = setInterval(updateActiveIndices, 50)
-    return () => clearInterval(flickerInterval)
-  }, [])
+      setCharacters(prevChars => {
+        let activeIndices = new Set<number>();
+        if (shouldFlicker && prevChars.length > 0) {
+          const numActive = Math.floor(Math.random() * 3) + 3;
+          for (let i = 0; i < numActive; i++) {
+            activeIndices.add(Math.floor(Math.random() * prevChars.length));
+          }
+        }
 
-  useEffect(() => {
-    let animationFrameId: number
+        const allChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?";
 
-    const updatePositions = () => {
-      setCharacters(prevChars => 
-        prevChars.map(char => ({
-          ...char,
-          y: char.y + char.speed,
-          ...(char.y >= 100 && {
-            y: -5,
-            x: Math.random() * 100,
-            char: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?"[
-              Math.floor(Math.random() * "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?".length)
-            ],
-          }),
-        }))
-      )
-      animationFrameId = requestAnimationFrame(updatePositions)
-    }
+        return prevChars.map((char, index) => {
+          const newY = char.y + char.speed;
+          const isOffscreen = newY >= 100;
 
-    animationFrameId = requestAnimationFrame(updatePositions)
-    return () => cancelAnimationFrame(animationFrameId)
-  }, [])
+          return {
+            ...char,
+            y: isOffscreen ? -5 : newY,
+            x: isOffscreen ? Math.random() * 100 : char.x,
+            char: isOffscreen ? allChars[Math.floor(Math.random() * allChars.length)] : char.char,
+            isActive: shouldFlicker ? activeIndices.has(index) : char.isActive,
+          };
+        });
+      });
+
+      animationFrameId = requestAnimationFrame(updateAnimations);
+    };
+
+    animationFrameId = requestAnimationFrame(updateAnimations);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
 
   return (
     <div className="relative w-full min-h-screen bg-background overflow-hidden">
@@ -232,7 +236,7 @@ const RainingLetters: React.FC = () => {
           <nav className="flex flex-col items-center space-y-8">
             {navLinks.map((link) => (
               <a
-                key={link.text}
+                key={link.href}
                 href={link.href}
                 className={cn(
                   "text-3xl font-medium text-foreground hover:text-primary transition-colors",
@@ -261,18 +265,18 @@ const RainingLetters: React.FC = () => {
         <span
           key={index}
           className={`absolute text-xs transition-colors duration-100 ${
-            activeIndices.has(index)
+            char.isActive
               ? "text-primary text-base scale-125 z-10 font-bold animate-pulse"
               : "text-muted-foreground font-light"
           }`}
           style={{
             left: `${char.x}%`,
             top: `${char.y}%`,
-            transform: `translate(-50%, -50%) ${activeIndices.has(index) ? 'scale(1.25)' : 'scale(1)'}`,
-            textShadow: activeIndices.has(index) 
+            transform: `translate(-50%, -50%) ${char.isActive ? 'scale(1.25)' : 'scale(1)'}`,
+            textShadow: char.isActive 
               ? '0 0 8px rgba(255,255,255,0.8), 0 0 12px rgba(255,255,255,0.4)' 
               : 'none',
-            opacity: activeIndices.has(index) ? 1 : 0.4,
+            opacity: char.isActive ? 1 : 0.4,
             transition: 'color 0.1s, transform 0.1s, text-shadow 0.1s',
             willChange: 'transform, top',
             fontSize: '1.8rem'
