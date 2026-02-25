@@ -253,7 +253,8 @@ const RainingLetters: React.FC<{ onScrollDown?: () => void }> = ({ onScrollDown 
       <div ref={rainingLettersContainerRef} className="absolute inset-0 z-0" />
 
       {/* Scroll Down Button */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20">
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
+        <p className="text-xs text-foreground/50 mb-2 uppercase tracking-widest">Scroll Down</p>
         <button onClick={onScrollDown} aria-label="Scroll to next section" className="focus:outline-none">
           <ChevronDown className="w-10 h-10 text-foreground/50 animate-bounce transition-colors hover:text-primary" />
         </button>
