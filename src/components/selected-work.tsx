@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { motion } from 'framer-motion';
 
 const projects = [
   {
@@ -50,51 +51,61 @@ const SelectedWork = () => {
 
         {/* Projects Grid */}
         <div className="mt-16 space-y-16 lg:mt-20 lg:space-y-24">
-          {projects.map((project, index) => (
-            <article key={project.id} className="relative group">
-              <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-                {/* Image */}
-                <div className={`overflow-hidden rounded-2xl border border-white/10 transition-all duration-300 group-hover:shadow-[0_0_20px_theme(colors.primary/0.3)] ${index % 2 !== 0 ? 'lg:order-last' : ''}`}>
-                  {project.image && (
-                    <Image
-                      src={project.image.imageUrl}
-                      alt={project.description}
-                      data-ai-hint={project.image.imageHint}
-                      width={1200}
-                      height={800}
-                      className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  )}
-                </div>
-
-                {/* Content */}
-                <div className="transition-transform duration-300 group-hover:-translate-y-1">
-                  <h3 className="text-3xl font-bold tracking-tight text-foreground">
-                    {project.name}
-                  </h3>
-                  <p className="mt-4 text-lg leading-7 text-muted-foreground">
-                    {project.description}
-                  </p>
-                  
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="inline-block bg-primary/10 text-primary text-xs font-medium px-3 py-1.5 rounded-full">
-                        {tag}
-                      </span>
-                    ))}
+          {projects.map((project, index) => {
+            const isEven = index % 2 === 0;
+            return (
+              <motion.article 
+                key={project.id} 
+                className="relative group"
+                initial={{ opacity: 0, x: isEven ? -100 : 100 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.1 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+              >
+                <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+                  {/* Image */}
+                  <div className={`overflow-hidden rounded-2xl border border-white/10 transition-all duration-300 group-hover:shadow-[0_0_20px_theme(colors.primary/0.3)] ${!isEven ? 'lg:order-last' : ''}`}>
+                    {project.image && (
+                      <Image
+                        src={project.image.imageUrl}
+                        alt={project.description}
+                        data-ai-hint={project.image.imageHint}
+                        width={1200}
+                        height={800}
+                        className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    )}
                   </div>
 
-                  <div className="mt-8">
-                    <p className="text-base font-medium text-muted-foreground">{project.performanceLabel}</p>
-                    <p className="text-5xl font-bold text-primary">{project.performanceMetric}</p>
+                  {/* Content */}
+                  <div className="transition-transform duration-300 group-hover:-translate-y-1">
+                    <h3 className="text-3xl font-bold tracking-tight text-foreground">
+                      {project.name}
+                    </h3>
+                    <p className="mt-4 text-lg leading-7 text-muted-foreground">
+                      {project.description}
+                    </p>
+                    
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {project.tags.map(tag => (
+                        <span key={tag} className="inline-block bg-primary/10 text-primary text-xs font-medium px-3 py-1.5 rounded-full">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-8">
+                      <p className="text-base font-medium text-muted-foreground">{project.performanceLabel}</p>
+                      <p className="text-5xl font-bold text-primary">{project.performanceMetric}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-              {index < projects.length - 1 && (
-                <hr className="absolute -bottom-8 lg:-bottom-12 w-full border-t border-white/10 lg:hidden" />
-              )}
-            </article>
-          ))}
+                {index < projects.length - 1 && (
+                  <hr className="absolute -bottom-8 lg:-bottom-12 w-full border-t border-white/10 lg:hidden" />
+                )}
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
