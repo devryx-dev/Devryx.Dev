@@ -37,7 +37,7 @@ const projects = [
     performanceMetric: "100",
     performanceLabel: "Lighthouse SEO",
     image: PlaceHolderImages.find(p => p.id === 'project-3'),
-    demoUrl: "#",
+    demoUrl: "https://arham-portfolio1.netlify.app/",
   },
 ];
 
