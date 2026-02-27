@@ -17,7 +17,7 @@ const projects = [
     performanceMetric: "60 FPS",
     performanceLabel: "Real-time Performance",
     image: PlaceHolderImages.find(p => p.id === 'porsche-911'),
-    demoUrl: "#",
+    demoUrl: "https://classy-ejs6phom.peachworlds.com/",
   },
   {
     id: "2",
