@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "porsche-911",
+      "description": "Porsche 911 3D Showcase",
+      "imageUrl": "/porsche.png",
+      "imageHint": "porsche 911"
+    },
+    {
       "id": "project-1",
       "description": "A dashboard for a high-performance web application.",
       "imageUrl": "https://images.unsplash.com/photo-1686061594225-3e92c0cd51b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGFzaGJvYXJkJTIwYW5hbHl0aWNzfGVufDB8fHx8MTc3MTY0NzU4Mnww&ixlib=rb-4.1.0&q=80&w=1080",

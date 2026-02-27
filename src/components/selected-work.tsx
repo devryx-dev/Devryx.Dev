@@ -8,12 +8,12 @@ import { motion } from 'framer-motion';
 const projects = [
   {
     id: "1",
-    name: "Project Alpha",
-    description: "A headless e-commerce platform engineered for sub-second load times and a seamless user experience.",
-    tags: ["Next.js", "Firebase", "Performance Optimization"],
-    performanceMetric: "+42%",
-    performanceLabel: "Conversion Rate",
-    image: PlaceHolderImages.find(p => p.id === 'project-1'),
+    name: "Porsche 911 3D Showcase",
+    description: "An immersive, high-fidelity 3D interactive experience engineered to showcase the iconic Porsche 911 with real-time lighting and materials.",
+    tags: ["Three.js", "WebGL", "Performance Optimization"],
+    performanceMetric: "60 FPS",
+    performanceLabel: "Real-time Performance",
+    image: PlaceHolderImages.find(p => p.id === 'porsche-911'),
   },
   {
     id: "2",
@@ -40,7 +40,7 @@ const SelectedWork = () => {
     <section id="selected-work" className="w-full bg-[#0f0f0f] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Heading Area */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl text-center mb-16 lg:mb-20">
           <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             Selected Work
           </h2>
@@ -59,7 +59,7 @@ const SelectedWork = () => {
                 className="relative group"
                 initial={{ opacity: 0, x: isEven ? -100 : 100 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: false, amount: 0.1 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
               >
                 <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -68,17 +68,17 @@ const SelectedWork = () => {
                     {project.image && (
                       <Image
                         src={project.image.imageUrl}
-                        alt={project.description}
+                        alt={project.name}
                         data-ai-hint={project.image.imageHint}
                         width={1200}
                         height={800}
-                        className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     )}
                   </div>
 
                   {/* Content */}
-                  <div className="transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="transition-transform duration-300 group-hover:-translate-y-1 text-center lg:text-left">
                     <h3 className="text-3xl font-bold tracking-tight text-foreground">
                       {project.name}
                     </h3>
@@ -86,7 +86,7 @@ const SelectedWork = () => {
                       {project.description}
                     </p>
                     
-                    <div className="mt-6 flex flex-wrap gap-2">
+                    <div className="mt-6 flex flex-wrap gap-2 justify-center lg:justify-start">
                       {project.tags.map(tag => (
                         <span key={tag} className="inline-block bg-primary/10 text-primary text-xs font-medium px-3 py-1.5 rounded-full">
                           {tag}
