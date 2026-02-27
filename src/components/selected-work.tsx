@@ -27,7 +27,7 @@ const projects = [
     performanceMetric: "99",
     performanceLabel: "Lighthouse Score",
     image: PlaceHolderImages.find(p => p.id === 'project-2'),
-    demoUrl: "#",
+    demoUrl: "https://vlrx-3d.netlify.app/",
   },
   {
     id: "3",
