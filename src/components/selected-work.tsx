@@ -5,6 +5,8 @@ import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
+import { GlassButton } from '@/components/ui/glass-button';
+import { ExternalLink } from 'lucide-react';
 
 const projects = [
   {
@@ -15,6 +17,7 @@ const projects = [
     performanceMetric: "60 FPS",
     performanceLabel: "Real-time Performance",
     image: PlaceHolderImages.find(p => p.id === 'porsche-911'),
+    demoUrl: "#",
   },
   {
     id: "2",
@@ -24,6 +27,7 @@ const projects = [
     performanceMetric: "99",
     performanceLabel: "Lighthouse Score",
     image: PlaceHolderImages.find(p => p.id === 'project-2'),
+    demoUrl: "#",
   },
   {
     id: "3",
@@ -33,6 +37,7 @@ const projects = [
     performanceMetric: "100",
     performanceLabel: "Lighthouse SEO",
     image: PlaceHolderImages.find(p => p.id === 'project-3'),
+    demoUrl: "#",
   },
 ];
 
@@ -95,9 +100,19 @@ const SelectedWork = () => {
                       ))}
                     </div>
 
-                    <div className="mt-8">
-                      <p className="text-base font-medium text-muted-foreground">{project.performanceLabel}</p>
-                      <p className="text-5xl font-bold text-primary">{project.performanceMetric}</p>
+                    <div className="mt-8 flex flex-col sm:flex-row items-center gap-8 justify-center lg:justify-start">
+                      <div>
+                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest">{project.performanceLabel}</p>
+                        <p className="text-5xl font-bold text-primary">{project.performanceMetric}</p>
+                      </div>
+                      <GlassButton 
+                        variant="outline" 
+                        size="lg" 
+                        className="flex items-center gap-2"
+                        onClick={() => window.open(project.demoUrl, '_blank')}
+                      >
+                        Live Demo <ExternalLink className="h-4 w-4" />
+                      </GlassButton>
                     </div>
                   </div>
                 </div>
