@@ -4,6 +4,10 @@ import React from 'react';
 import { GlassButton } from '@/components/ui/glass-button';
 
 const FinalCTA = () => {
+  const handleStartProject = () => {
+    window.open('https://instagram.com/devryx.dev', '_blank');
+  };
+
   return (
     <section id="contact" className="relative w-full bg-background py-24 sm:py-32">
       {/* Optional subtle background effect */}
@@ -19,9 +23,8 @@ const FinalCTA = () => {
           Let’s engineer a high-performance web experience tailored to your vision.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <GlassButton size="lg">Start a Project</GlassButton>
-          <GlassButton size="lg" variant="outline">
-            Schedule a Consultation
+          <GlassButton size="lg" onClick={handleStartProject}>
+            Start a Project
           </GlassButton>
         </div>
       </div>

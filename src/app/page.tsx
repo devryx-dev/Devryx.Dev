@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -62,6 +61,10 @@ export default function Home() {
     setIsCoverVisible(false);
   };
 
+  const handleStartProject = () => {
+    window.open('https://instagram.com/devryx.dev', '_blank');
+  };
+
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 p-4 md:p-6 flex items-center justify-between">
@@ -72,7 +75,7 @@ export default function Home() {
         <Navbar />
         
         <div className="hidden md:block">
-          <GlassButton>Start a Project</GlassButton>
+          <GlassButton onClick={handleStartProject}>Start a Project</GlassButton>
         </div>
 
         {/* Mobile Hamburger Button */}
@@ -109,7 +112,7 @@ export default function Home() {
                   </a>
                 ))}
               </nav>
-              <GlassButton size="lg">Start a Project</GlassButton>
+              <GlassButton size="lg" onClick={handleStartProject}>Start a Project</GlassButton>
             </div>
           </motion.div>
         )}
