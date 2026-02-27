@@ -14,9 +14,9 @@
     },
     {
       "id": "project-2",
-      "description": "The storefront of a conversion-focused e-commerce website.",
-      "imageUrl": "https://images.unsplash.com/photo-1605513524006-063ed6ed31e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZWNvbW1lcmNlJTIwc3RvcmVmcm9udHxlbnwwfHx8fDE3NzE2ODg5Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "ecommerce storefront"
+      "description": "Volrix 3D Portfolio",
+      "imageUrl": "https://i.postimg.cc/9Fg20whH/VOLRIX.png",
+      "imageHint": "volrix 3d portfolio"
     },
     {
       "id": "project-3",

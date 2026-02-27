@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -17,10 +18,10 @@ const projects = [
   },
   {
     id: "2",
-    name: "Project Beta",
-    description: "A scalable SaaS application for data analytics, built to handle millions of daily events with real-time reporting.",
-    tags: ["React", "Node.js", "Data Visualization"],
-    performanceMetric: "98",
+    name: "Volrix 3D Portfolio",
+    description: "A high-performance creative portfolio featuring advanced 3D interactions, smooth shader effects, and seamless page transitions.",
+    tags: ["React", "Three.js", "Framer Motion"],
+    performanceMetric: "99",
     performanceLabel: "Lighthouse Score",
     image: PlaceHolderImages.find(p => p.id === 'project-2'),
   },
