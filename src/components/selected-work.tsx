@@ -27,11 +27,11 @@ const projects = [
   },
   {
     id: "3",
-    name: "Project Gamma",
-    description: "A corporate marketing site focused on brand storytelling and lead generation, achieving a perfect performance score.",
-    tags: ["Jamstack", "Contentful", "SEO"],
-    performanceMetric: "-63%",
-    performanceLabel: "Load Time",
+    name: "Arham's Portfolio",
+    description: "A sleek, professional portfolio designed to showcase creative work with a focus on high-impact typography and minimalist engineering.",
+    tags: ["Next.js", "Tailwind CSS", "Framer Motion"],
+    performanceMetric: "100",
+    performanceLabel: "Lighthouse SEO",
     image: PlaceHolderImages.find(p => p.id === 'project-3'),
   },
 ];
